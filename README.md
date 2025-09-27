@@ -72,6 +72,7 @@ Import MCQ test results from XML data.
 
 **Example**:
 ```bash
+# Assuming xml data in ./test_results.xml
 curl -X POST http://localhost:3001/import \
   -H "Content-Type: text/xml+markr" \
   -d @test_results.xml
@@ -99,12 +100,12 @@ curl http://localhost:3001/results/1234/aggregate
 ```json
 {
   "mean": 65.0,
-  "min": 45.0,
-  "max": 95.0,
-  "p25": 55.0,
+  "min": 65.0,
+  "max": 65.0,
+  "p25": 65.0,
   "p50": 65.0,
-  "p75": 80.0,
-  "count": 25
+  "p75": 65.0,
+  "count": 1
 }
 ```
 
@@ -163,7 +164,7 @@ If the decision is made to commit to Postgres in production, there is an opportu
 
 ### TestRecord.available_max logic
 
-The implementation relies on the (given) assumption that a crumpled submission paper will *always* lead to either an exact or lower `.available` score.
+The implementation relies on the (given) assumption that a crumpled submission paper will always lead to either an exact or lower `.available` score.
 
-This app is not resilient to a crumpled submission leading to an incorrectly **higher** `.available` score: in that case, the current implementation would incorrectly raise the available score for all sibling submissions when calculating aggregates.
+This app is not resilient to a crumpled submission leading to an incorrectly higher `.available` score: in that case, the current implementation would wrongly raise the available score for all sibling submissions when calculating aggregates.
 
