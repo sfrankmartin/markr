@@ -9,4 +9,5 @@ Rails.application.routes.draw do
   # root "posts#index"
 
   post "/import", to: "imports#create"
+  get "/results/:test_id/aggregate", to: "results#aggregate"
 end
