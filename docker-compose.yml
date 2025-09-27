@@ -1,0 +1,33 @@
+services:
+  db:
+    image: postgres:17
+    container_name: markr-db
+    environment:
+      POSTGRES_USER: markr
+      POSTGRES_PASSWORD: markr_pw
+      POSTGRES_DB: markr_development
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U markr -d postgres"]
+      interval: 5s
+      retries: 5
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: markr-api
+    command: bash -c "rm -f tmp/pids/server.pid && bundle exec rails db:prepare && bundle exec rails s -p 3001 -b '0.0.0.0'"
+    volumes:
+      - .:/app
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "3001:3001"
+
+volumes:
+  db_data:
+    driver: local
