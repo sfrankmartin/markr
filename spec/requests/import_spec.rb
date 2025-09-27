@@ -24,7 +24,7 @@ RSpec.describe "Import", type: :request do
 
     # Check the record was created
     expect(response).to have_http_status(:created)
-    expect(JSON.parse(response.body))['ingested'].to eq(1)
+    expect(JSON.parse(response.body)['ingested']).to eq(1)
     expect(Submission.count).to eq(1)
     expect(TestRecord.count).to eq(1)
 
@@ -35,7 +35,7 @@ RSpec.describe "Import", type: :request do
 
     # Check the Submission entry has the right data
     expect(s.student_number).to eq("521585128")
-    expect(s.text_external_id).to eq("1234")
+    expect(s.test_external_id).to eq("1234")
     expect(s.obtained).to eq(13)
     expect(s.available).to eq(20)
     expect(s.scanned_on).to eq(Time.parse("2017-12-04T12:12:10+11:00"))
