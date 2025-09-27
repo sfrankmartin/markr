@@ -2,7 +2,7 @@ class Submission < ApplicationRecord
   belongs_to  :test_record,
               foreign_key: :test_external_id,
               primary_key: :external_id,
-              inverse_of:  :submission
+              inverse_of:  :submissions
 
   validates   :student_number, :test_external_id, :scanned_on,
               presence: true
